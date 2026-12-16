@@ -22,7 +22,6 @@ test('downloaded HTML opens examples locally, including DOCX and PDF', async ({ 
   await page.goto(localUrl);
   await expect(page.locator('#download-copy')).toBeHidden();
   for (const [name, excerpt] of [['lion-and-mouse.docx', 'Lion and the Mouse'], ['dutch-auctions.pdf', 'Going, going, gone']]) {
-    if (name.endsWith('.pdf')) await page.getByText('More examples').click();
     await page.locator(`[data-sample="${name}"]`).getByRole('button', { name: 'Read example' }).click();
     await expect(page.locator('#chunk-text')).toContainText(excerpt, { timeout: 20000 });
     await page.getByRole('button', { name: 'Utilities' }).click();

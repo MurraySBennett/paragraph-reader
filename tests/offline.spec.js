@@ -12,7 +12,6 @@ test('built app precaches the shell and all examples on its subpath', async ({ p
   await expect(page.locator('#chunk-text')).toContainText('Lion and the Mouse');
   await page.getByRole('button', { name: 'Utilities' }).click();
   await page.getByRole('button', { name: 'New document' }).click();
-  await page.getByText('More examples').click();
   await page.locator('[data-sample="dutch-auctions.pdf"]').getByRole('button', { name: 'Read example' }).click();
   await expect(page.locator('#chunk-text')).toContainText('Going, going, gone', { timeout: 20000 });
 });

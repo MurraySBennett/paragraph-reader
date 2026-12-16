@@ -3,7 +3,7 @@
 ## Now
 
 Reader is live at `https://reader.murraysbennett.com` and linked from the main site's Tools page. Repository, package, CLI and storage keys retain the paragraph-reader name.
-The approved homepage release contains: nine prose edits, a smaller heading, and the approved ten-second actual-interface demo beneath the introduction. Native controls provide playback and replay without autoplay; existing colours remain.
+The approved homepage release contains: nine prose edits, a smaller heading, and the approved ten-second actual-interface demo beneath the introduction. Native controls provide playback and replay without autoplay; existing colours remain. All six examples are displayed together without a dropdown, as requested.
 Release checks passed: 40 JavaScript tests, three Python tests and all 53 Playwright tests in local Chromium. Targeted Chromium checks passed for desktop/mobile layouts, textarea resizing, playback/replay, offline seeking and byte-range responses, and playback in the self-contained HTML. Independent code review has no remaining findings; corpus review passed the added caption, label and description.
 Murray authorised committing and pushing this release on 2026-12-16. Next: verify the deployment and live homepage. Preview screenshots are in `~/.agents/previews/reader-homepage/` and the recording is also in `media/`.
 Accessibility tranche 2 still needs Murray's visual decision; tranche 3 remains deferred. The November theme and first accessibility releases are deployed.
@@ -36,6 +36,8 @@ rendering, or the offline package; push to a branch and read the run before beli
 - [ ] next — The installation-success message in `src/app.js` still says “Your notes remain in this browser; keep a backup when switching copies.” The independent review proposes a full stop and “Keep”; not applied because scripts are excluded from this pass.
 
 ## build
+
+- [x] 2026-12-16 — Merged Dutch auctions and the GRIN guide into the main Example documents grid. Removed the More examples dropdown and its unused styles; updated existing browser tests to open the examples directly. Desktop/mobile visibility and playback checks passed. Of 12 affected browser tests, 11 passed initially; the local PDF example hit the 30-second suite timeout after loading and passed unchanged in a one-worker rerun (20.5 seconds).
 
 - [x] 2026-12-16 — On Murray’s choice of an actual-interface recording, made a standalone ten-second demo preview at `~/.agents/previews/reader-homepage/reader-demo.mp4`: Open a file, Sentence, Next, type a note, Utilities → Download notes. Recorded the actual app in local Chromium, verified the downloaded Markdown contains the note, and observed no page errors. Product scripts and markup were not changed. Recording driver: `/tmp/reader-record-demo.mjs`; capture metadata and screenshots sit beside the MP4.
 - [x] 2026-12-16 — Embedded the approved recording beneath the introduction with a smaller heading, native video controls, poster and accessible text description. Added media copying/inlining to the web and offline builds, precached the assets, and implemented cached video byte-range responses. Fixed the grid to allow textarea resizing. All 40 tests pass; Chromium verified 1280px/390px layouts in two themes, resizing, no autoplay, pause/replay, offline playback/seeking, and self-contained playback with no page errors. Independent code review findings resolved; publication subsequently authorised. Browser verification driver: `/tmp/check-reader-embed.mjs`.

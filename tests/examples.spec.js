@@ -18,9 +18,8 @@ test('homepage examples open through their source formats', async ({ page }) => 
   }
 });
 
-test('more examples import PDF and Markdown', async ({ page }) => {
+test('homepage examples import PDF and Markdown', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('More examples').click();
   for (const [file, excerpt] of [
     ['dutch-auctions.pdf', 'Going, going, gone'],
     ['grin-readme.md', 'GRIN'],
