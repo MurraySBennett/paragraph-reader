@@ -13,14 +13,19 @@
   <!-- A landmark, not a section: this is the whole content of the entry screen, and
        Bypass Blocks is satisfied by a landmark (ARIA11). #reader-shell is the other main
        and is hidden whenever this one is not. -->
-  <main id="setup" class="setup" aria-label="Open a reading">
+  <main id="setup" class="setup" aria-label="Open a document">
     <div class="setup-top"><strong>Reader</strong><button id="setup-appearance" type="button">Appearance</button></div>
     <div class="intro">
-      <h1>Read at your own pace.</h1>
-      <p>Bring a document, move through it a piece at a time, and keep notes where they belong. Your reading stays in this browser.</p>
+      <h1>Reading and notes</h1>
+      <p>Read a document one passage at a time and keep notes alongside the text. The document and your notes stay in this browser.</p>
+      <figure class="reader-demo">
+        <video id="reader-demo" crossorigin="anonymous" src="./media/reader-demo.mp4" poster="./media/reader-demo-poster.png" controls playsinline preload="none" width="1280" height="800" aria-label="Reader demonstration" aria-describedby="demo-description"></video>
+        <figcaption>Reading example (10 seconds)</figcaption>
+        <p id="demo-description" class="visually-hidden">Open a file and choose Sentence from Read by. Select Next to advance through the text. Write a note, then open Utilities and select Download notes.</p>
+      </figure>
     </div>
     <label for="input">Paste text</label>
-    <textarea id="input" aria-label="Paste text" placeholder="Paste an article, draft, or passage here…"></textarea>
+    <textarea id="input" aria-label="Paste text" placeholder="Paste text here"></textarea>
     <div class="setup-actions">
       <label class="button file-button">Open a file<input id="file" type="file" accept=".txt,.md,.markdown,.tex,.ltx,.docx,.doc,.pdf,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
       <label class="button file-button">Restore backup<input id="setup-import-backup" type="file" accept=".json,application/json"></label>
@@ -29,11 +34,11 @@
     <p class="muted small">Text, Markdown, TeX, DOCX, and text-based PDF. Files are processed on this device.</p>
     <p id="setup-status" role="status"></p>
     <section class="examples" aria-labelledby="examples-title">
-      <div class="section-head"><h2 id="examples-title">Try a reading</h2></div>
+      <div class="section-head"><h2 id="examples-title">Example documents</h2></div>
       <div class="sample-grid">
-        <article class="sample-card" data-sample="rainbow-passage.txt"><span class="format">TXT</span><h3>Rainbow Passage</h3><p>A short classic for a quick first read.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/rainbow-passage.txt" download>Download file</a></div><small>Grant Fairbanks · <a href="https://www.dialectsarchive.com/the-rainbow-passage">public domain source</a></small></article>
+        <article class="sample-card" data-sample="rainbow-passage.txt"><span class="format">TXT</span><h3>Rainbow Passage</h3><p>A short passage for a first reading.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/rainbow-passage.txt" download>Download file</a></div><small>Grant Fairbanks · <a href="https://www.dialectsarchive.com/the-rainbow-passage">public domain source</a></small></article>
         <article class="sample-card" data-sample="human-machine-teams.tex"><span class="format">TeX</span><h3>Human–machine teams</h3><p>A research methods excerpt in source form.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/human-machine-teams.tex" download>Download file</a></div><small>Adapted from <a href="https://doi.org/10.1111/tops.12683">Bennett et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></article>
-        <article class="sample-card" data-sample="lion-and-mouse.docx"><span class="format">DOCX</span><h3>The Lion and the Mouse</h3><p>A familiar fable packaged as a Word document.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/lion-and-mouse.docx" download>Download file</a></div><small>Aesop, retold by Joseph Jacobs · <a href="https://www.gutenberg.org/ebooks/28">US public domain</a></small></article>
+        <article class="sample-card" data-sample="lion-and-mouse.docx"><span class="format">DOCX</span><h3>The Lion and the Mouse</h3><p>A fable in Word format.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/lion-and-mouse.docx" download>Download file</a></div><small>Aesop, retold by Joseph Jacobs · <a href="https://www.gutenberg.org/ebooks/28">US public domain</a></small></article>
         <article class="sample-card" data-sample="la-llave-de-lucia.md"><span class="format">Markdown</span><h3>La llave de Lucía</h3><p>An original beginner Spanish story with a glossary.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/la-llave-de-lucia.md" download>Download file</a></div><small>Original Reader example</small></article>
       </div>
       <details class="more-examples"><summary>More examples</summary><div class="sample-grid">
@@ -41,7 +46,7 @@
         <article class="sample-card" data-sample="grin-readme.md"><span class="format">Markdown</span><h3>GRIN project guide</h3><p>Technical Markdown from an open research project.</p><div class="sample-actions"><button type="button">Read example</button><a href="./samples/grin-readme.md" download>Download file</a></div><small><a href="https://github.com/MurraySBennett/grin">GRIN repository</a> · <a href="https://github.com/MurraySBennett/grin/blob/main/LICENSE">MIT</a></small></article>
       </div></details>
     </section>
-    <section class="keep-app" aria-labelledby="keep-title"><h2 id="keep-title">Keep Reader</h2><p>Install the browser app for offline use, or download a desktop copy. Notes can be stored separately in different browsers and copies; use a backup when switching.</p><div class="keep-actions"><button id="install-app" type="button">Install on this device</button><a id="download-copy" class="button" href="./dist/reader-offline.zip" download>Download offline copy</a><a href="https://github.com/MurraySBennett/paragraph-reader">View source on GitHub</a></div><details class="clone-help"><summary>Clone source for development</summary><code>git clone https://github.com/MurraySBennett/paragraph-reader.git</code></details><p id="install-guidance" class="muted small" role="status"></p></section>
+    <section class="keep-app" aria-labelledby="keep-title"><h2 id="keep-title">Offline copies</h2><p>Install the browser app for offline use, or download a desktop copy. Notes can be stored separately in different browsers and copies. Use a backup when switching.</p><div class="keep-actions"><button id="install-app" type="button">Install on this device</button><a id="download-copy" class="button" href="./dist/reader-offline.zip" download>Download offline copy</a><a href="https://github.com/MurraySBennett/paragraph-reader">View source on GitHub</a></div><details class="clone-help"><summary>Clone source for development</summary><code>git clone https://github.com/MurraySBennett/paragraph-reader.git</code></details><p id="install-guidance" class="muted small" role="status"></p></section>
   </main>
 
   <main id="reader-shell" hidden>

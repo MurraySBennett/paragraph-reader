@@ -10,6 +10,9 @@ await mkdir(dist, { recursive: true });
 await cp(join(root, 'src'), join(dist, 'src'), { recursive: true });
 await cp(join(root, 'vendor'), join(dist, 'vendor'), { recursive: true });
 await cp(join(root, 'samples'), join(dist, 'samples'), { recursive: true });
+const demoAssets = ['media/reader-demo.mp4', 'media/reader-demo-poster.png'];
+await mkdir(join(dist, 'media'), { recursive: true });
+for (const file of demoAssets) await cp(join(root, file), join(dist, file));
 await cp(join(root, 'favicon.svg'), join(dist, 'favicon.svg'));
 for (const file of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']) await cp(join(root, file), join(dist, file));
 // The package's filename is stable and its date lives inside it, in START-HERE.
@@ -34,7 +37,11 @@ const css = (await readFile(join(root, 'src/styles.css'), 'utf8')).replace("url(
 const sampleNames = ['rainbow-passage.txt', 'human-machine-teams.tex', 'lion-and-mouse.docx', 'la-llave-de-lucia.md', 'dutch-auctions.pdf', 'grin-readme.md'];
 const sampleData = Object.fromEntries(await Promise.all(sampleNames.map(async name => [name, (await readFile(join(root, 'samples', name))).toString('base64')])));
 const inlineData = `globalThis.__PARAGRAPH_SAMPLES__=${JSON.stringify(sampleData)};globalThis.__PARAGRAPH_PDF_WORKER_URL__=URL.createObjectURL(new Blob([Uint8Array.from(atob(${JSON.stringify(workerData)}),c=>c.charCodeAt(0))],{type:'text/javascript'}));`;
+const demoVideoData = (await readFile(join(root, demoAssets[0]))).toString('base64');
+const demoPosterData = (await readFile(join(root, demoAssets[1]))).toString('base64');
 const single = html
+  .replace('src="./media/reader-demo.mp4"', `src="data:video/mp4;base64,${demoVideoData}"`)
+  .replace('poster="./media/reader-demo-poster.png"', `poster="data:image/png;base64,${demoPosterData}"`)
   .replace('<link rel="stylesheet" href="./src/styles.css">', () => `<style>${css}</style>`)
   .replace('<link rel="icon" type="image/svg+xml" href="./favicon.svg">', `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${iconData}">`)
   .replace('<link rel="manifest" href="./dist/manifest.webmanifest">', '')
@@ -45,7 +52,7 @@ const archive = { 'paragraph-reader.html': strToU8(single), 'START-HERE.txt': st
 for (const name of [...sampleNames, 'README.md']) archive[`samples/${name}`] = new Uint8Array(await readFile(join(root, 'samples', name)));
 for (const name of ['LICENSE', 'MARKDOWN-IT-LICENSE', 'MAMMOTH-LICENSE', 'PARSE5-LICENSE', 'FFLATE-LICENSE', 'OPENDYSLEXIC-OFL.txt']) archive[`licenses/${name}`] = new Uint8Array(await readFile(join(root, 'vendor', name)));
 await writeFile(join(dist, ZIP_NAME), zipSync(archive, { level: 6 }));
-const assets = ['./', './index.html', './app.js', './src/styles.css', './vendor/OpenDyslexic-Regular.woff2', './vendor/pdf.mjs', './vendor/pdf.worker.mjs', './favicon.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png', ...['rainbow-passage.txt', 'human-machine-teams.tex', 'lion-and-mouse.docx', 'la-llave-de-lucia.md', 'dutch-auctions.pdf', 'grin-readme.md', 'README.md'].map(file => `./samples/${file}`)];
+const assets = ['./', './index.html', './app.js', './src/styles.css', './vendor/OpenDyslexic-Regular.woff2', './vendor/pdf.mjs', './vendor/pdf.worker.mjs', './favicon.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png', ...demoAssets.map(file => `./${file}`), ...['rainbow-passage.txt', 'human-machine-teams.tex', 'lion-and-mouse.docx', 'la-llave-de-lucia.md', 'dutch-auctions.pdf', 'grin-readme.md', 'README.md'].map(file => `./samples/${file}`)];
 const hash = createHash('sha256');
 for (const asset of assets.slice(1)) hash.update(await readFile(join(dist, asset.slice(2))));
 const cacheName = `paragraph-reader-${hash.digest('hex').slice(0, 12)}`;

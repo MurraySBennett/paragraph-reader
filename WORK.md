@@ -2,14 +2,12 @@
 
 ## Now
 
-- The product is **Reader**, live at https://reader.murraysbennett.com over HTTPS. GitHub Pages serves it at a custom domain; `murraysbennett.github.io/paragraph-reader/` 301s there. The repository, npm package, `bin/paragraph-reader` and the `paragraph-reader:v2` storage key keep the old name deliberately.
-- Two rounds shipped on 2026-11-17: the grouped theme menu with seven new themes (#1), and accessibility tranche 1 (#2). Both merged and deployed.
-- **Next: accessibility tranche 2**, which needs Murray's eye first. Every theme but `contrast` fails `--line` at 3:1 against its own surface — 1.36 at worst (Newcastle) — so fixing it restyles all eighteen palettes. Tranche 2 also holds the resizer hit targets (8–10px against a 24×24 minimum) and `.utilities`/`.toast` covering focusable buttons.
-- Tranche 3 holds the two findings that need a new preference: `prefers-reduced-motion` handling for the word reader, and an off switch for the single-character shortcuts.
-- **Notes export was dropped**, 2026-11-17, Murray's call — the fixed Markdown download stays as the whole feature. Do not re-propose a dialog or prompt composer.
-- **Text-to-speech is shelved**, same date, on evidence rather than taste: Firefox fires no `boundary` events, so word-level highlighting of spoken text is impossible there, and all six local speech-dispatcher voices report `localService: false`, so no filter can certify a voice as on-device. Revisit only if those change.
-- Still open from before: re-land the reverted PDF-layout work, which needs real `rowsFromItems` output for `samples/dutch-auctions.pdf` captured from a working browser before it can be fixed locally.
-- Outstanding for Murray: verify the domain in GitHub's account settings against subdomain takeover, and export any notes he wants from the old github.io origin (`localStorage` is per-origin; an installed copy still serves from cache, so **Download backup** works there).
+Reader is live at `https://reader.murraysbennett.com` and linked from the main site's Tools page. Repository, package, CLI and storage keys retain the paragraph-reader name.
+The approved homepage release contains: nine prose edits, a smaller heading, and the approved ten-second actual-interface demo beneath the introduction. Native controls provide playback and replay without autoplay; existing colours remain.
+Release checks passed: 40 JavaScript tests, three Python tests and all 53 Playwright tests in local Chromium. Targeted Chromium checks passed for desktop/mobile layouts, textarea resizing, playback/replay, offline seeking and byte-range responses, and playback in the self-contained HTML. Independent code review has no remaining findings; corpus review passed the added caption, label and description.
+Murray authorised committing and pushing this release on 2026-12-16. Next: verify the deployment and live homepage. Preview screenshots are in `~/.agents/previews/reader-homepage/` and the recording is also in `media/`.
+Accessibility tranche 2 still needs Murray's visual decision; tranche 3 remains deferred. The November theme and first accessibility releases are deployed.
+The fixed Markdown notes download remains the complete export feature; the proposed export dialog was dropped and text-to-speech remains shelved. PDF-layout recovery remains reverted as documented below. Domain verification and exporting wanted notes from the old github.io origin remain outstanding; localStorage is separate for each origin.
 
 ### Reverted: PDF paragraph recovery, 2026-11-16
 
@@ -31,7 +29,16 @@ and Playwright cannot launch on this machine at all (chromium and firefox both f
 run here does not mean green.** CI is the only gate for anything touching PDF import,
 rendering, or the offline package; push to a branch and read the run before believing it.
 
+## writing
+
+- [x] 2026-12-16 — Revised nine homepage text nodes/attributes in `index.html` using `murray-writing:my-writing-style`, two authored PDF voice samples, and independent `corpus-style-review`. Headings are Reading and notes, Example documents, and Offline copies. Murray subsequently authorised publication on 2026-12-16.
+- [ ] next — Clarify the unchanged Dutch-auctions caption, “A published research article with page structure.” Its referent could be the PDF pagination or preserved Reader layout; a style-only pass cannot choose that meaning.
+- [ ] next — The installation-success message in `src/app.js` still says “Your notes remain in this browser; keep a backup when switching copies.” The independent review proposes a full stop and “Keep”; not applied because scripts are excluded from this pass.
+
 ## build
+
+- [x] 2026-12-16 — On Murray’s choice of an actual-interface recording, made a standalone ten-second demo preview at `~/.agents/previews/reader-homepage/reader-demo.mp4`: Open a file, Sentence, Next, type a note, Utilities → Download notes. Recorded the actual app in local Chromium, verified the downloaded Markdown contains the note, and observed no page errors. Product scripts and markup were not changed. Recording driver: `/tmp/reader-record-demo.mjs`; capture metadata and screenshots sit beside the MP4.
+- [x] 2026-12-16 — Embedded the approved recording beneath the introduction with a smaller heading, native video controls, poster and accessible text description. Added media copying/inlining to the web and offline builds, precached the assets, and implemented cached video byte-range responses. Fixed the grid to allow textarea resizing. All 40 tests pass; Chromium verified 1280px/390px layouts in two themes, resizing, no autoplay, pause/replay, offline playback/seeking, and self-contained playback with no page errors. Independent code review findings resolved; publication subsequently authorised. Browser verification driver: `/tmp/check-reader-embed.mjs`.
 
 - [x] 2026-11-17 — Group the theme menu into Light, Dark and University and add seven themes (Mist, Sage, Lavender, Gruvbox Light/Dark, Dracula, Night Owl). PR #1. `tests/themes.test.js` holds every palette to a contrast bar under `node --test`, the first real theme coverage on a machine where Playwright cannot launch; `utsa`'s 4.06:1 accent is a recorded exception, exact in both directions so it cannot rot.
 - [x] 2026-11-17 — Accessibility tranche 1: ten of the fifteen audit findings, plus two layout bugs the audit missed and only CI could surface. `.read-pane` lacked `min-height:0`, so as a grid item it refused to shrink and the reading card never became a scroll container — a long chunk stretched the page and pushed the toolbar and notes off screen. The card also centred its text with `align-items:center`, which puts the opening lines above `scrollTop:0` where they cannot be reached. PR #2, `docs/accessibility-audit-2026-11-17.md`.

@@ -14,6 +14,13 @@ test('release builds static site and self-contained CLI page', () => {
   assert.match(cli, /<script>[\s\S]*getElementById/);
   assert.doesNotMatch(cli, /src="\.\/src\/app\.js"/);
   assert.equal(existsSync('dist/vendor/pdf.worker.mjs'), true);
+  for (const file of ['reader-demo.mp4', 'reader-demo-poster.png']) {
+    assert.equal(existsSync(`dist/media/${file}`), true, `${file} must ship with the site`);
+    assert.deepEqual(readFileSync(`dist/media/${file}`), readFileSync(`media/${file}`));
+  }
+  assert.match(cli, /src="data:video\/mp4;base64,/);
+  assert.match(cli, /poster="data:image\/png;base64,/);
+  assert.doesNotMatch(cli, /(?:src|poster)="\.\/media\//);
 });
 
 test('release names the product Reader and links the ZIP it built', () => {
