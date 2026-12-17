@@ -61,7 +61,7 @@ test('the menu groups by mode, with system and custom loose at the ends', () => 
   assert.deepEqual(groups.at(0).items.map(item => item.id), ['system']);
   assert.deepEqual(groups.at(-1).items.map(item => item.id), ['custom']);
   assert.deepEqual(groups[1].items.map(item => item.id),
-    ['paper', 'warm', 'mist', 'sage', 'lavender', 'gruvbox-light']);
+    ['paper', 'warm', 'mist', 'sage', 'lavender', 'gestetner', 'gruvbox-light']);
   assert.deepEqual(groups[2].items.map(item => item.id),
     ['after-hours', 'night', 'slate', 'velvet', 'neon', 'dracula', 'night-owl', 'gruvbox-dark', 'contrast']);
   assert.deepEqual(groups[3].items.map(item => item.id), ['newcastle', 'utsa', 'ohio-state']);

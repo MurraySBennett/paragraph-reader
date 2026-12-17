@@ -10,6 +10,7 @@ export const THEMES = [
   { id: 'mist', label: 'Mist', mode: 'light' },
   { id: 'sage', label: 'Sage', mode: 'light' },
   { id: 'lavender', label: 'Lavender', mode: 'light' },
+  { id: 'gestetner', label: 'Gestetner', mode: 'light' },
   { id: 'gruvbox-light', label: 'Gruvbox Light', mode: 'light' },
 
   { id: 'after-hours', label: 'After Hours', mode: 'dark' },

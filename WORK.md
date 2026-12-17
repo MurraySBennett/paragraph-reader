@@ -37,6 +37,8 @@ rendering, or the offline package; push to a branch and read the run before beli
 
 ## build
 
+- [x] 2026-12-17 — Added a Gestetner light theme on Murray's request: spirit-duplicator aniline violet (`--fg:#43286b`) printed on yellowed duplicator stock (`--bg:#e9e2d2`), the only light palette whose body text is the ink colour rather than near-black. Placed after Lavender; menu-order assertion updated. All contrast bars clear with headroom (fg 9.3–10.4:1, muted 5.7:1, accent 7.3:1 both ways); 40/40 tests pass; rendered in headless Firefox at `/tmp/gestetner-setup.png`. Uncommitted pending Murray's look.
+
 - [x] 2026-12-16 — Merged Dutch auctions and the GRIN guide into the main Example documents grid. Removed the More examples dropdown and its unused styles; updated existing browser tests to open the examples directly. Desktop/mobile visibility and playback checks passed. Of 12 affected browser tests, 11 passed initially; the local PDF example hit the 30-second suite timeout after loading and passed unchanged in a one-worker rerun (20.5 seconds). All CI gates subsequently passed and the live page was verified after deployment (`a7e5dd6`, run 49705784333).
 
 - [x] 2026-12-16 — On Murray’s choice of an actual-interface recording, made a standalone ten-second demo preview at `~/.agents/previews/reader-homepage/reader-demo.mp4`: Open a file, Sentence, Next, type a note, Utilities → Download notes. Recorded the actual app in local Chromium, verified the downloaded Markdown contains the note, and observed no page errors. Product scripts and markup were not changed. Recording driver: `/tmp/reader-record-demo.mjs`; capture metadata and screenshots sit beside the MP4.
